@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستەمێ حیساباتێن قارەنجەنیێ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --input-bg: #0f172a;
+            --border-color: #334155;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 15px;
+            padding-bottom: 65px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 10px;
+            z-index: 50;
+        }
+
+        .header-brand h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+
+        .header-brand p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .history-toggle-btn {
+            background: rgba(59, 130, 246, 0.16);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            color: #93c5fd;
+            padding: 9px 13px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .history-toggle-btn:hover,
+        .history-toggle-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .history-count-pill {
+            background: rgba(16, 185, 129, 0.22);
+            color: #6ee7b7;
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        .history-toggle-btn.active .history-count-pill {
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        .active-mode-banner {
+            display: none;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid var(--warning);
+            color: #fde68a;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .active-mode-banner.show {
+            display: flex;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            color: #e2e8f0;
+        }
+
+        .rate-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--primary);
+        }
+
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            padding: 10px 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #475569;
+            font-weight: 400;
+            font-size: 0.88rem;
+        }
+
+        .currency-tag {
+            padding: 0 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            height: 42px;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        select.currency-select {
+            background-color: #1e293b;
+            color: #38bdf8;
+            border: none;
+            border-right: 1px solid var(--border-color);
+            padding: 0 10px;
+            height: 42px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .live-badge {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .live-badge.negative {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: var(--danger);
+        }
+
+        .summary-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 2px solid var(--primary);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .summary-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .net-profit-box {
+            margin-top: 15px;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--success);
+            text-align: center;
+        }
+
+        .net-profit-box.loss {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--danger);
+        }
+
+        .net-profit-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .net-profit-usd {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--success);
+            direction: ltr;
+        }
+
+        .net-profit-box.loss .net-profit-usd {
+            color: var(--danger);
+        }
+
+        .net-profit-sub {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-top: 6px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-save {
+            background-color: var(--success);
+            color: #064e3b;
+        }
+
+        .btn-save.editing {
+            background-color: var(--warning);
+            color: #451a03;
+        }
+
+        .btn-save:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-clear {
+            background-color: #334155;
+            color: var(--text-main);
+        }
+
+        .btn-clear:hover {
+            background-color: #475569;
+        }
+
+        .btn-whatsapp {
+            grid-column: span 2;
+            background-color: #25D366;
+            color: #064e3b;
+        }
+
+        .all-trips-summary {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.12));
+            border: 1.5px solid var(--success);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 14px;
+        }
+
+        .all-trips-summary.negative {
+            background: linear-gradient(145deg, rgba(239, 68, 68, 0.15), rgba(30, 41, 59, 0.9));
+            border-color: var(--danger);
+        }
+
+        .all-trips-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .all-trips-profit {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--success);
+            direction: ltr;
+            text-align: right;
+        }
+
+        .all-trips-summary.negative .all-trips-profit {
+            color: var(--danger);
+        }
+
+        .all-trips-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.3);
+            font-size: 0.84rem;
+            color: #e2e8f0;
+        }
+
+        .search-box {
+            margin-bottom: 12px;
+        }
+
+        .history-item {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-item.active-edit {
+            border-color: var(--warning);
+            background: rgba(245, 158, 11, 0.06);
+        }
+
+        .history-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .history-info h4 {
+            font-size: 1rem;
+            color: #f8fafc;
+            margin-bottom: 3px;
+        }
+
+        .history-note-box {
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            background: rgba(59, 130, 246, 0.12);
+            border-right: 3px solid var(--primary);
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin: 5px 0;
+        }
+
+        .history-info p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .history-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .btn-sm {
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            border-radius: 8px;
+        }
+
+        .btn-edit {
+            background-color: var(--primary);
+            color: #fff;
+        }
+
+        .text-green { color: var(--success); font-weight: 700; }
+        .text-red { color: var(--danger); font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-brand">
+            <h1>🧮 قارەنجەنیێ</h1>
+            <p>زاخۆ ⇄ گومرک ⇄ سلۆپیا</p>
+        </div>
+        <button class="history-toggle-btn" id="historyToggleBtn" onclick="toggleHistoryView()">
+            <span id="toggleIcon">🕒 هیستۆری</span>
+            <span class="history-count-pill" id="headerCountPill">0</span>
+        </button>
+    </header>
+
+    <!-- بەشێ سەرەکی یێ حیساباتێ -->
+    <div class="view-section active" id="calculatorView">
+        <!-- نیشاندەرێ دەمێ تعدیلکرنا گەشتەکا هەیی -->
+        <div class="active-mode-banner" id="editBanner">
+            <span id="editBannerText">✏️ تو یێ گەشتەکا هەیی تەعدیل دکەی</span>
+            <button class="btn-sm btn-clear" onclick="startNewTrip()">+ گەشتەکا نوی</button>
+        </div>
+
+        <!-- بەشێ ١: بهایێ دراڤان -->
+        <div class="card rate-box">
+            <div class="card-title">
+                <span>💱 بهایێ دراڤان ل مەکتەبێ (بۆ گوهۆڕینا ئۆتۆماتیکی)</span>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>١٠٠ دۆلار ب دیناری</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="rateIqd" value="150000" oninput="calculateAll()">
+                        <span class="currency-tag">دینار</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>١٠٠ دۆلار ب لیرەی</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="rateTry" value="5130" oninput="calculateAll()">
+                        <span class="currency-tag">لیرە</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- بەشێ ٢: سەرمایە و گوهۆڕینا پارەی -->
+        <div class="card">
+            <div class="card-title">
+                <span>💵 ١. سەرمایە و گوهۆڕینا پارەی</span>
+            </div>
+            
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>دۆلارێن سەرفکری (مەکتەب)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="usdSpent" placeholder="نمونە: 2500" oninput="calculateAll()">
+                        <span class="currency-tag">$</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>لیرەیێن هاتینە جهی</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="tryReceived" placeholder="نمونە: 128250" oninput="calculateAll()">
+                        <span class="currency-tag">لیرە</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 12px;">
+                <div class="form-group">
+                    <label>لیرەیێن چووین (ل تورکیا)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="trySpent" placeholder="نمونە: 128250" oninput="calculateAll()">
+                        <span class="currency-tag">لیرە</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>دۆلارێن هاتینە جهی</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="usdReturned" placeholder="نمونە: 2520" oninput="calculateAll()">
+                        <span class="currency-tag">$</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="live-badge" id="exchangeDiffBadge">
+                <span>قازانجێ سەرمایەی (جیاوازییا دۆلاری):</span>
+                <span id="exchangeDiffVal" dir="ltr">$0.00</span>
+            </div>
+        </div>
+
+        <!-- بەشێ ٣: قازانجێ نەقلی و جگارا -->
+        <div class="card">
+            <div class="card-title">
+                <span>📦 ٢. قازانجێ نەقلی و جگارا</span>
+            </div>
+
+            <div class="form-group">
+                <label>قازانجێ نەقلی</label>
+                <div class="input-wrapper">
+                    <input type="number" id="transportProfit" placeholder="نمونە: 15" oninput="calculateAll()">
+                    <select class="currency-select" id="transportProfitCurr" onchange="calculateAll()">
+                        <option value="USD" selected>دۆلار ($)</option>
+                        <option value="TRY">لیرە</option>
+                        <option value="IQD">دینار</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>قازانجێ جگارا (دەمێ چوونێ)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="cigGo" placeholder="نمونە: 150" oninput="calculateAll()">
+                        <select class="currency-select" id="cigGoCurr" onchange="calculateAll()">
+                            <option value="TRY" selected>لیرە</option>
+                            <option value="IQD">دینار</option>
+                            <option value="USD">دۆلار ($)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>قازانجێ جگارا (دەمێ زڤڕینێ)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="cigReturn" placeholder="نمونە: 300 یان 15000" oninput="calculateAll()">
+                        <select class="currency-select" id="cigReturnCurr" onchange="calculateAll()">
+                            <option value="TRY" selected>لیرە</option>
+                            <option value="IQD">دینار</option>
+                            <option value="USD">دۆلار ($)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="live-badge">
+                <span>کۆمێ قازانجێ نەقل و جگارا (ب دۆلار):</span>
+                <span id="extraProfitVal" dir="ltr">$0.00</span>
+            </div>
+        </div>
+
+        <!-- بەشێ ٤: مەسرەفێن رێکێ و گومرکێ -->
+        <div class="card">
+            <div class="card-title">
+                <span>🚕 ٣. مەسرەفێن رێکێ و گومرکێ</span>
+            </div>
+
+            <div class="form-group">
+                <label>١. تا گەهشتیمە گومرکێ (چوون)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="expToBorder" placeholder="نمونە: 5000" oninput="calculateAll()">
+                    <select class="currency-select" id="expToBorderCurr" onchange="calculateAll()">
+                        <option value="IQD" selected>دینار</option>
+                        <option value="TRY">لیرە</option>
+                        <option value="USD">دۆلار ($)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>٢. ژ گومرکێ دەرباز بووم (پارێ پاسێ)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="expCrossBorder" placeholder="نمونە: 150" oninput="calculateAll()">
+                    <select class="currency-select" id="expCrossBorderCurr" onchange="calculateAll()">
+                        <option value="TRY" selected>لیرە</option>
+                        <option value="IQD">دینار</option>
+                        <option value="USD">دۆلار ($)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>٣. تاکسی تا گەهشتیمە سلۆپیا</label>
+                <div class="input-wrapper">
+                    <input type="number" id="expToSilopi" placeholder="نمونە: 80" oninput="calculateAll()">
+                    <select class="currency-select" id="expToSilopiCurr" onchange="calculateAll()">
+                        <option value="TRY" selected>لیرە</option>
+                        <option value="IQD">دینار</option>
+                        <option value="USD">دۆلار ($)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>٤. ژ سلۆپیا زڤڕیم بۆ گومرکێ</label>
+                <div class="input-wrapper">
+                    <input type="number" id="expFromSilopi" placeholder="نمونە: 80" oninput="calculateAll()">
+                    <select class="currency-select" id="expFromSilopiCurr" onchange="calculateAll()">
+                        <option value="TRY" selected>لیرە</option>
+                        <option value="IQD">دینار</option>
+                        <option value="USD">دۆلار ($)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>٥. تا زڤڕیمە مال (زاخۆ)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="expToHome" placeholder="نمونە: 5000" oninput="calculateAll()">
+                    <select class="currency-select" id="expToHomeCurr" onchange="calculateAll()">
+                        <option value="IQD" selected>دینار</option>
+                        <option value="TRY">لیرە</option>
+                        <option value="USD">دۆلار ($)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="live-badge negative">
+                <span>کۆمێ هەمی مەسرەفان (ب دۆلار):</span>
+                <span id="totalExpenseVal" dir="ltr">-$0.00</span>
+            </div>
+        </div>
+
+        <!-- بەشێ ٥: پوختە و ئەنجامێ کۆتایی -->
+        <div class="card summary-card">
+            <div class="card-title">
+                <span>📊 پوختەیا حیسابا ڤێ گەشتێ</span>
+            </div>
+
+            <div class="summary-row">
+                <span>قازانجێ سەرمایەی (دۆلار):</span>
+                <span id="sumCapital" class="text-green" dir="ltr">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>قازانجێ نەقل و جگارا:</span>
+                <span id="sumExtras" class="text-green" dir="ltr">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>مەسرەفێن رێکێ و گومرکێ:</span>
+                <span id="sumExpenses" class="text-red" dir="ltr">-$0.00</span>
+            </div>
+
+            <div class="net-profit-box" id="netProfitBox">
+                <div class="net-profit-title">قازانجێ سافی یێ کۆتایی بۆ تە</div>
+                <div class="net-profit-usd" id="netProfitUsd">$0.00</div>
+                <div class="net-profit-sub">
+                    <span id="netProfitIqd">0 دینار</span>
+                    <span>|</span>
+                    <span id="netProfitTry">0 لیرە</span>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 15px;">
+                <label>تێبینی یان ناڤێ گەشتێ</label>
+                <input type="text" id="tripNote" placeholder="نمونە: سەفەرا ئەڤرۆ - ئێکشەمبی">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-save" id="saveBtn" onclick="saveOrUpdateTrip()">💾 خەزنکرنا گەشتێ</button>
+                <button class="btn-clear" onclick="startNewTrip()">➕ گەشتەکا نوی</button>
+                <button class="btn-whatsapp" onclick="shareWhatsApp()">📲 هنارتن بۆ واتسئەپی</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- بەشێ هیستۆریێ (دەمێ ل ئایکۆنا سەری بدەی دیار دبیت) -->
+    <div class="view-section" id="historyView">
+        <div class="card">
+            <div class="card-title">
+                <span>🕒 هیستۆریا گەشت و سەفەران</span>
+                <button class="btn-sm btn-clear" onclick="toggleHistoryView(false)">↩️ زڤڕین بۆ حیسابێ</button>
+            </div>
+
+            <!-- پوختەیا قازانجێ هەمی سەفەران -->
+            <div class="all-trips-summary" id="allTripsSummaryBox">
+                <div class="all-trips-title">💰 کۆمێ قازانجێ سافی یێ هەمی سەفەران</div>
+                <div class="all-trips-profit" id="allTripsNetUsd">$0.00</div>
+                <div class="all-trips-meta">
+                    <span id="allTripsNetIqd">ب دیناری: 0 دینار</span>
+                    <span id="allTripsExpenses">کۆمێ مەسرەفان: $0.00</span>
+                    <span id="allTripsCount">هژمارا سەفەران: 0</span>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <div class="input-wrapper">
+                    <input type="text" id="searchHistory" placeholder="🔎 ل سەفەرەکێ بگەڕێ ب تێبینیێ یان رۆژێ..." oninput="renderHistory()">
+                </div>
+            </div>
+
+            <div id="historyList">
+                <p style="color: var(--text-muted); font-size: 0.85rem; text-align: center;">هێشتا چ سەفەر نەهاتینە خەزنکرن.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let editingTripId = null;
+    let isHistoryOpen = false;
+
+    function toggleHistoryView(forceState) {
+        if (typeof forceState === 'boolean') {
+            isHistoryOpen = forceState;
+        } else {
+            isHistoryOpen = !isHistoryOpen;
+        }
+
+        const calcView = document.getElementById('calculatorView');
+        const histView = document.getElementById('historyView');
+        const toggleBtn = document.getElementById('historyToggleBtn');
+        const toggleIcon = document.getElementById('toggleIcon');
+
+        if (isHistoryOpen) {
+            calcView.classList.remove('active');
+            histView.classList.add('active');
+            toggleBtn.classList.add('active');
+            toggleIcon.textContent = '🧮 حیسابات';
+            renderHistory();
+        } else {
+            histView.classList.remove('active');
+            calcView.classList.add('active');
+            toggleBtn.classList.remove('active');
+            toggleIcon.textContent = '🕒 هیستۆری';
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toUSD(amount, currency) {
+        const val = parseFloat(amount) || 0;
+        const rateIqd = parseFloat(document.getElementById('rateIqd').value) || 150000;
+        const rateTry = parseFloat(document.getElementById('rateTry').value) || 5130;
+
+        if (currency === 'USD') return val;
+        if (currency === 'IQD') return (val / rateIqd) * 100;
+        if (currency === 'TRY') return (val / rateTry) * 100;
+        return 0;
+    }
+
+    function calculateAll() {
+        const rateIqd = parseFloat(document.getElementById('rateIqd').value) || 150000;
+        const rateTry = parseFloat(document.getElementById('rateTry').value) || 5130;
+
+        const usdSpent = parseFloat(document.getElementById('usdSpent').value) || 0;
+        const usdReturned = parseFloat(document.getElementById('usdReturned').value) || 0;
+        const capitalProfit = usdReturned - usdSpent;
+
+        const transportProfit = toUSD(document.getElementById('transportProfit').value, document.getElementById('transportProfitCurr').value);
+        const cigGo = toUSD(document.getElementById('cigGo').value, document.getElementById('cigGoCurr').value);
+        const cigReturn = toUSD(document.getElementById('cigReturn').value, document.getElementById('cigReturnCurr').value);
+        const totalExtras = transportProfit + cigGo + cigReturn;
+
+        const exp1 = toUSD(document.getElementById('expToBorder').value, document.getElementById('expToBorderCurr').value);
+        const exp2 = toUSD(document.getElementById('expCrossBorder').value, document.getElementById('expCrossBorderCurr').value);
+        const exp3 = toUSD(document.getElementById('expToSilopi').value, document.getElementById('expToSilopiCurr').value);
+        const exp4 = toUSD(document.getElementById('expFromSilopi').value, document.getElementById('expFromSilopiCurr').value);
+        const exp5 = toUSD(document.getElementById('expToHome').value, document.getElementById('expToHomeCurr').value);
+        const totalExpenses = exp1 + exp2 + exp3 + exp4 + exp5;
+
+        const netUsd = capitalProfit + totalExtras - totalExpenses;
+        const netIqd = (netUsd / 100) * rateIqd;
+        const netTry = (netUsd / 100) * rateTry;
+
+        const diffBadge = document.getElementById('exchangeDiffBadge');
+        const diffVal = document.getElementById('exchangeDiffVal');
+        diffVal.textContent = (capitalProfit >= 0 ? '$' : '-$') + Math.abs(capitalProfit).toFixed(2);
+        if (capitalProfit < 0) diffBadge.classList.add('negative');
+        else diffBadge.classList.remove('negative');
+
+        document.getElementById('extraProfitVal').textContent = '$' + totalExtras.toFixed(2);
+        document.getElementById('totalExpenseVal').textContent = '-$' + totalExpenses.toFixed(2);
+
+        document.getElementById('sumCapital').textContent = (capitalProfit >= 0 ? '$' : '-$') + Math.abs(capitalProfit).toFixed(2);
+        document.getElementById('sumCapital').className = capitalProfit >= 0 ? 'text-green' : 'text-red';
+        document.getElementById('sumExtras').textContent = '$' + totalExtras.toFixed(2);
+        document.getElementById('sumExpenses').textContent = '-$' + totalExpenses.toFixed(2);
+
+        const netBox = document.getElementById('netProfitBox');
+        document.getElementById('netProfitUsd').textContent = (netUsd >= 0 ? '$' : '-$') + Math.abs(netUsd).toFixed(2);
+
+        if (netUsd < 0) netBox.classList.add('loss');
+        else netBox.classList.remove('loss');
+
+        document.getElementById('netProfitIqd').textContent = Math.round(netIqd).toLocaleString() + ' دینار';
+        document.getElementById('netProfitTry').textContent = Math.round(netTry).toLocaleString() + ' لیرە';
+
+        localStorage.setItem('qaranjani_rates', JSON.stringify({ iqd: rateIqd, try: rateTry }));
+
+        return {
+            usdSpent, usdReturned,
+            tryReceived: document.getElementById('tryReceived').value || 0,
+            trySpent: document.getElementById('trySpent').value || 0,
+            capitalProfit, totalExtras, totalExpenses, netUsd, netIqd, netTry
+        };
+    }
+
+    function getCurrentInputs() {
+        return {
+            usdSpent: document.getElementById('usdSpent').value,
+            tryReceived: document.getElementById('tryReceived').value,
+            trySpent: document.getElementById('trySpent').value,
+            usdReturned: document.getElementById('usdReturned').value,
+            transportProfit: document.getElementById('transportProfit').value,
+            transportProfitCurr: document.getElementById('transportProfitCurr').value,
+            cigGo: document.getElementById('cigGo').value,
+            cigGoCurr: document.getElementById('cigGoCurr').value,
+            cigReturn: document.getElementById('cigReturn').value,
+            cigReturnCurr: document.getElementById('cigReturnCurr').value,
+            expToBorder: document.getElementById('expToBorder').value,
+            expToBorderCurr: document.getElementById('expToBorderCurr').value,
+            expCrossBorder: document.getElementById('expCrossBorder').value,
+            expCrossBorderCurr: document.getElementById('expCrossBorderCurr').value,
+            expToSilopi: document.getElementById('expToSilopi').value,
+            expToSilopiCurr: document.getElementById('expToSilopiCurr').value,
+            expFromSilopi: document.getElementById('expFromSilopi').value,
+            expFromSilopiCurr: document.getElementById('expFromSilopiCurr').value,
+            expToHome: document.getElementById('expToHome').value,
+            expToHomeCurr: document.getElementById('expToHomeCurr').value,
+        };
+    }
+
+    function saveOrUpdateTrip() {
+        const res = calculateAll();
+        const note = document.getElementById('tripNote').value.trim() || 'بێ تێبینی';
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('ku-IQ') + ' - ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+        let history = JSON.parse(localStorage.getItem('qaranjani_history') || '[]');
+
+        if (editingTripId !== null) {
+            const idx = history.findIndex(t => t.id === editingTripId);
+            if (idx !== -1) {
+                history[idx] = {
+                    ...history[idx],
+                    note: note,
+                    updatedAt: dateStr,
+                    netUsd: res.netUsd.toFixed(2),
+                    netIqd: Math.round(res.netIqd).toLocaleString(),
+                    expenses: res.totalExpenses.toFixed(2),
+                    inputs: getCurrentInputs()
+                };
+                localStorage.setItem('qaranjani_history', JSON.stringify(history));
+                renderHistory();
+                alert('✅ گوهۆڕین ل سەر هەمان سەفەرێ هاتنە خەزنکرن و د هیستۆریێ دا دمینیت!');
+                return;
+            }
+        }
+
+        const newId = Date.now();
+        const tripData = {
+            id: newId,
+            note: note,
+            date: dateStr,
+            updatedAt: dateStr,
+            netUsd: res.netUsd.toFixed(2),
+            netIqd: Math.round(res.netIqd).toLocaleString(),
+            expenses: res.totalExpenses.toFixed(2),
+            inputs: getCurrentInputs()
+        };
+
+        history.unshift(tripData);
+        localStorage.setItem('qaranjani_history', JSON.stringify(history));
+
+        editingTripId = newId;
+        updateEditUI();
+        renderHistory();
+        alert('✅ سەفەر وەک تۆمارەکا جودا د هیستۆریێ دا هاتە خەزنکرن. هەر دەمەکێ تو تشتەکی زێدە بکەی، ل سەر هەمان ئێک دێ تعدیل بیت.');
+    }
+
+    function openTripForEdit(id) {
+        const history = JSON.parse(localStorage.getItem('qaranjani_history') || '[]');
+        const trip = history.find(t => t.id === id);
+        if (!trip) return;
+
+        editingTripId = trip.id;
+
+        for (const [key, val] of Object.entries(trip.inputs)) {
+            const el = document.getElementById(key);
+            if (el) el.value = val ?? '';
+        }
+        document.getElementById('tripNote').value = trip.note === 'بێ تێبینی' ? '' : trip.note;
+
+        calculateAll();
+        updateEditUI();
+        renderHistory();
+        toggleHistoryView(false);
+    }
+
+    function updateEditUI() {
+        const banner = document.getElementById('editBanner');
+        const bannerText = document.getElementById('editBannerText');
+        const saveBtn = document.getElementById('saveBtn');
+
+        if (editingTripId !== null) {
+            const noteVal = document.getElementById('tripNote').value.trim() || 'سەفەرا هەیی';
+            banner.classList.add('show');
+            bannerText.textContent = `✏️ دۆخێ تەعدیلکرنێ: (${noteVal})`;
+            saveBtn.textContent = '💾 خەزنکرنا گوهۆڕینان';
+            saveBtn.classList.add('editing');
+        } else {
+            banner.classList.remove('show');
+            saveBtn.textContent = '💾 خەزنکرنا گەشتێ';
+            saveBtn.classList.remove('editing');
+        }
+    }
+
+    function startNewTrip() {
+        editingTripId = null;
+        const ids = [
+            'usdSpent', 'tryReceived', 'trySpent', 'usdReturned',
+            'transportProfit', 'cigGo', 'cigReturn',
+            'expToBorder', 'expCrossBorder', 'expToSilopi', 'expFromSilopi', 'expToHome', 'tripNote'
+        ];
+        ids.forEach(id => document.getElementById(id).value = '');
+        calculateAll();
+        updateEditUI();
+        renderHistory();
+    }
+
+    function updateAllTripsSummary(history) {
+        const rateIqd = parseFloat(document.getElementById('rateIqd').value) || 150000;
+        let totalNetUsd = 0;
+        let totalExpUsd = 0;
+
+        history.forEach(item => {
+            totalNetUsd += parseFloat(item.netUsd) || 0;
+            totalExpUsd += parseFloat(item.expenses) || 0;
+        });
+
+        const totalNetIqd = (totalNetUsd / 100) * rateIqd;
+        const box = document.getElementById('allTripsSummaryBox');
+        const profitEl = document.getElementById('allTripsNetUsd');
+
+        profitEl.textContent = (totalNetUsd >= 0 ? '$' : '-$') + Math.abs(totalNetUsd).toFixed(2);
+        if (totalNetUsd < 0) box.classList.add('negative');
+        else box.classList.remove('negative');
+
+        document.getElementById('allTripsNetIqd').textContent = `ب دیناری: ${Math.round(totalNetIqd).toLocaleString()} دینار`;
+        document.getElementById('allTripsExpenses').textContent = `کۆمێ مەسرەفان: $${totalExpUsd.toFixed(2)}`;
+        document.getElementById('allTripsCount').textContent = `هژمارا سەفەران: ${history.length}`;
+    }
+
+    function renderHistory() {
+        const list = document.getElementById('historyList');
+        const headerPill = document.getElementById('headerCountPill');
+        const searchTerm = (document.getElementById('searchHistory')?.value || '').trim().toLowerCase();
+        const history = JSON.parse(localStorage.getItem('qaranjani_history') || '[]');
+
+        headerPill.textContent = history.length;
+        updateAllTripsSummary(history);
+
+        const filtered = history.filter(item => {
+            if (!searchTerm) return true;
+            return (item.note || '').toLowerCase().includes(searchTerm) ||
+                   (item.date || '').toLowerCase().includes(searchTerm);
+        });
+
+        if (filtered.length === 0) {
+            list.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; text-align: center;">${history.length === 0 ? 'هێشتا چ سەفەر نەهاتینە خەزنکرن.' : 'چ سەفەر ب ڤێ پەیڤێ نەهاتنە دیتن.'}</p>`;
+            return;
+        }
+
+        list.innerHTML = filtered.map((item) => {
+            const realIndex = history.findIndex(h => h.id === item.id);
+            const isPos = parseFloat(item.netUsd) >= 0;
+            const isEditing = item.id === editingTripId;
+            return `
+                <div class="history-item ${isEditing ? 'active-edit' : ''}">
+                    <div class="history-top">
+                        <div class="history-info">
+                            <h4>📄 فایل #${history.length - realIndex} — سەفەرا قارەنجەنیێ ${isEditing ? '(ل بەر دەستێ تە یە)' : ''}</h4>
+                            <div class="history-note-box">📝 تێبینی: ${item.note}</div>
+                            <p>چێکری: ${item.date} | دوماهیك تعدیل: ${item.updatedAt || item.date}</p>
+                            <p>مەسرەف: $${item.expenses}</p>
+                            <span class="${isPos ? 'text-green' : 'text-red'}" dir="ltr">
+                                قازانجێ سافی: ${isPos ? '$' : '-$'}${Math.abs(item.netUsd).toFixed(2)} (${item.netIqd} دینار)
+                            </span>
+                        </div>
+                    </div>
+                    <div class="history-actions">
+                        <button class="btn-sm btn-edit" onclick="openTripForEdit(${item.id})">✏️ ڤەکرن و تعدیل</button>
+                        <button class="btn-sm" style="background: rgba(239,68,68,0.2); color: #ef4444;" onclick="deleteTrip(${item.id})">🗑️ ژێبرن</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function deleteTrip(id) {
+        if (!confirm('تە دڤێت ئەڤێ سەفەرێ ب تەمامی ژێببەی؟')) return;
+        let history = JSON.parse(localStorage.getItem('qaranjani_history') || '[]');
+        history = history.filter(t => t.id !== id);
+        localStorage.setItem('qaranjani_history', JSON.stringify(history));
+        if (editingTripId === id) {
+            startNewTrip();
+        }
+        renderHistory();
+    }
+
+    function shareWhatsApp() {
+        const res = calculateAll();
+        const note = document.getElementById('tripNote').value.trim() || 'حیسابا سەفەرا قارەنجەنیێ';
+        const text = `📊 *${note}*\n` +
+                     `━━━━━━━━━━━━━━\n` +
+                     `💵 سەرمایێ چوویی: $${res.usdSpent}\n` +
+                     `💵 سەرمایێ هاتی: $${res.usdReturned}\n` +
+                     `📈 قازانجێ سەرمایەی: $${res.capitalProfit.toFixed(2)}\n` +
+                     `📦 قازانجێ نەقل و جگارا: $${res.totalExtras.toFixed(2)}\n` +
+                     `🚕 کۆمێ مەسرەفێن رێکێ: -$${res.totalExpenses.toFixed(2)}\n` +
+                     `━━━━━━━━━━━━━━\n` +
+                     `✅ *قازانجێ سافی: $${res.netUsd.toFixed(2)}*\n` +
+                     `🇮🇶 ب دیناری: ${Math.round(res.netIqd).toLocaleString()} دینار`;
+
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    window.onload = function() {
+        const savedRates = JSON.parse(localStorage.getItem('qaranjani_rates'));
+        if (savedRates) {
+            document.getElementById('rateIqd').value = savedRates.iqd;
+            document.getElementById('rateTry').value = savedRates.try;
+        }
+        calculateAll();
+        renderHistory();
+    };
+</script>
+
+</body>
+</html>
